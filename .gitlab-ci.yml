@@ -1,0 +1,23 @@
+stages:
+  - build
+  - deploy
+
+build_image:
+  stage: build
+  tags:
+    - shared
+  only:
+    - prod-pathfinder
+  script:
+    - VERSION=$(date +%Y-%m-%d-%H-%M)
+    - docker build -t avredgenetworks.azurecr.io/pathfinder/rules-engine:$VERSION .
+    - docker push avredgenetworks.azurecr.io/pathfinder/rules-engine:$VERSION
+
+#deploy_to_k8s:
+#  stage: deploy
+#  tags:
+#    - shared
+#  script:
+#    - kubectl config use-context pf--prod--k8s-01
+#    - kubectl delete pods --field-selector status.phase=Failed -n default #Do some maintenance
+#    - kubectl rollout restart deployment/pf-prod-rules-engine

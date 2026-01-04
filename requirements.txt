@@ -1,0 +1,16 @@
+Flask == 2.0.2
+SQLAlchemy == 2.0.13
+Flask-RESTful == 0.3.9
+psycopg2-binary == 2.9.6
+Twisted == 22.10.0
+sqlalchemy-migrate == 0.13.0
+rollbar == 0.16.3
+blinker == 1.6.2
+python-consul == 1.1.0
+elasticsearch7 == 7.17.9
+Flask-API == 3.0.post1
+marshmallow == 3.19.0
+addict == 2.4.0
+pandas == 2.0.1
+opentelemetry-distro==0.38b0
+opentelemetry-exporter-otlp==1.17.0
